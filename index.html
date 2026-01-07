@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Islamic Calendar - Current Hijri Month & Date</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Amiri:wght@400;700&family=Almarai:wght@300;400;700&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="icon" type="image/x-icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌙</text></svg>">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-moon"></i>
+                <span>Islamic Calendar</span>
+            </div>
+            <div class="nav-links">
+                <a href="#home"><i class="fas fa-home"></i> Home</a>
+                <a href="#calendar"><i class="fas fa-calendar-alt"></i> Calendar</a>
+                <a href="#months"><i class="fas fa-star-and-crescent"></i> Islamic Months</a>
+                <a href="#about"><i class="fas fa-info-circle"></i> About</a>
+            </div>
+            <button class="mobile-menu-btn" id="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobile-menu">
+        <div class="mobile-menu-header">
+            <div class="logo">
+                <i class="fas fa-moon"></i>
+                <span>Islamic Calendar</span>
+            </div>
+            <button class="close-menu-btn" id="close-menu-btn">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="mobile-menu-links">
+            <a href="#home"><i class="fas fa-home"></i> Home</a>
+            <a href="#calendar"><i class="fas fa-calendar-alt"></i> Calendar</a>
+            <a href="#months"><i class="fas fa-star-and-crescent"></i> Islamic Months</a>
+            <a href="#about"><i class="fas fa-info-circle"></i> About</a>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1>Islamic Hijri Calendar</h1>
+                    <p class="subtitle">Accurate display of current Islamic month and date according to the lunar calendar</p>
+                    
+                    <div class="current-date-display">
+                        <div class="date-card hijri-date-card">
+                            <div class="date-icon">
+                                <i class="fas fa-mosque"></i>
+                            </div>
+                            <div class="date-content">
+                                <div class="date-label">Today's Hijri Date</div>
+                                <div class="date-value" id="current-hijri-date">1 Muharram, 1445 AH</div>
+                                <div class="date-updated">Updated in real-time</div>
+                            </div>
+                        </div>
+                        
+                        <div class="date-card gregorian-date-card">
+                            <div class="date-icon">
+                                <i class="fas fa-globe-asia"></i>
+                            </div>
+                            <div class="date-content">
+                                <div class="date-label">Gregorian Date</div>
+                                <div class="date-value" id="current-gregorian-date">Monday, July 10, 2023</div>
+                                <div class="date-updated">Current date</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="hero-visual">
+                    <div class="islamic-art">
+                        <div class="crescent-moon">
+                            <i class="fas fa-star-and-crescent"></i>
+                        </div>
+                        <div class="arabic-pattern">
+                            <div class="pattern"></div>
+                            <div class="pattern"></div>
+                            <div class="pattern"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Current Month Highlight -->
+    <section class="month-highlight">
+        <div class="container">
+            <div class="month-highlight-content">
+                <div class="month-header">
+                    <h2><i class="fas fa-calendar-star"></i> Current Islamic Month</h2>
+                    <p class="section-subtitle">The month currently being observed in the Islamic calendar</p>
+                </div>
+                
+                <div class="month-display" id="current-month-display">
+                    <div class="month-name" id="islamic-month-name">Muharram</div>
+                    <div class="month-details">
+                        <div class="month-detail">
+                            <i class="fas fa-hashtag"></i>
+                            <div>
+                                <div class="detail-label">Month Number</div>
+                                <div class="detail-value" id="month-number">1</div>
+                            </div>
+                        </div>
+                        <div class="month-detail">
+                            <i class="fas fa-calendar-day"></i>
+                            <div>
+                                <div class="detail-label">Days in Month</div>
+                                <div class="detail-value" id="days-in-month">30</div>
+                            </div>
+                        </div>
+                        <div class="month-detail">
+                            <i class="fas fa-book-quran"></i>
+                            <div>
+                                <div class="detail-label">Significance</div>
+                                <div class="detail-value">Sacred Month</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="month-description" id="islamic-month-description">
+                        Muharram is the first month of the Islamic calendar. It is one of the four sacred months of the year, during which warfare is forbidden.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Calendar Section -->
+    <section class="calendar-section" id="calendar">
+        <div class="container">
+            <div class="section-header">
+                <h2><i class="fas fa-calendar-days"></i> Current Month Calendar</h2>
+                <p class="section-subtitle">View the complete Hijri calendar for the current month</p>
+            </div>
+            
+            <div class="calendar-controls">
+                <button class="calendar-btn" id="prev-month-btn">
+                    <i class="fas fa-chevron-left"></i> Previous Month
+                </button>
+                <div class="calendar-title" id="calendar-title">Muharram 1445 AH</div>
+                <button class="calendar-btn" id="next-month-btn">
+                    Next Month <i class="fas fa-chevron-right"></i>
+                </button>
+            </div>
+            
+            <div class="calendar-container">
+                <div class="calendar-header">
+                    <div class="weekdays">
+                        <div class="weekday">Sun</div>
+                        <div class="weekday">Mon</div>
+                        <div class="weekday">Tue</div>
+                        <div class="weekday">Wed</div>
+                        <div class="weekday">Thu</div>
+                        <div class="weekday">Fri</div>
+                        <div class="weekday">Sat</div>
+                    </div>
+                </div>
+                <div class="calendar-dates" id="calendar-dates">
+                    <!-- Calendar dates will be generated here -->
+                </div>
+            </div>
+            
+            <div class="calendar-legend">
+                <div class="legend-item">
+                    <div class="legend-color today-legend"></div>
+                    <span>Today's Date</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color weekend-legend"></div>
+                    <span>Jumu'ah (Friday)</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color special-day"></div>
+                    <span>Special Islamic Day</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Islamic Months Section -->
+    <section class="months-section" id="months">
+        <div class="container">
+            <div class="section-header">
+                <h2><i class="fas fa-star-and-crescent"></i> Islamic Months</h2>
+                <p class="section-subtitle">The 12 months of the Hijri calendar with their significance</p>
+            </div>
+            
+            <div class="months-grid" id="months-grid">
+                <!-- Months will be populated by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about-section" id="about">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-text">
+                    <div class="section-header">
+                        <h2><i class="fas fa-info-circle"></i> About the Hijri Calendar</h2>
+                        <p class="section-subtitle">Understanding the Islamic lunar calendar system</p>
+                    </div>
+                    
+                    <div class="about-description">
+                        <p>The Islamic calendar, also known as the Hijri calendar, is a lunar calendar consisting of 12 months in a year of 354 or 355 days. It is used to determine the proper days of Islamic holidays and rituals, such as the annual period of fasting and the proper time for the Hajj.</p>
+                        
+                        <p>The calendar began in the year 622 CE, when Prophet Muhammad and his companions migrated from Mecca to Medina. This event, known as the Hijra, marks the beginning of the Islamic era.</p>
+                        
+                        <div class="feature-list">
+                            <div class="feature">
+                                <i class="fas fa-moon"></i>
+                                <h3>Lunar Based</h3>
+                                <p>Based on the cycles of the moon, with months beginning at the first sighting of the crescent moon.</p>
+                            </div>
+                            <div class="feature">
+                                <i class="fas fa-history"></i>
+                                <h3>1445 AH</h3>
+                                <p>Current Hijri year (After Hijra), marking years since the migration to Medina.</p>
+                            </div>
+                            <div class="feature">
+                                <i class="fas fa-pray"></i>
+                                <h3>Religious Significance</h3>
+                                <p>Determines important Islamic dates including Ramadan, Eid al-Fitr, and Eid al-Adha.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="about-visual">
+                    <div class="info-card">
+                        <div class="info-card-header">
+                            <i class="fas fa-calendar-check"></i>
+                            <h3>Calendar Facts</h3>
+                        </div>
+                        <div class="info-card-body">
+                            <div class="fact-item">
+                                <div class="fact-label">Current Hijri Year</div>
+                                <div class="fact-value" id="current-hijri-year">1445 AH</div>
+                            </div>
+                            <div class="fact-item">
+                                <div class="fact-label">Days in Hijri Year</div>
+                                <div class="fact-value">354 or 355 days</div>
+                            </div>
+                            <div class="fact-item">
+                                <div class="fact-label">Months in Year</div>
+                                <div class="fact-value">12 lunar months</div>
+                            </div>
+                            <div class="fact-item">
+                                <div class="fact-label">Sacred Months</div>
+                                <div class="fact-value">4 months (Muharram, Rajab, Dhu al-Qi'dah, Dhu al-Hijjah)</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <i class="fas fa-moon"></i>
+                        <span>Islamic Calendar</span>
+                    </div>
+                    <p class="footer-description">A professional, accurate display of the Islamic Hijri calendar with real-time updates.</p>
+                    <div class="footer-social">
+                        <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#calendar">Calendar</a></li>
+                        <li><a href="#months">Islamic Months</a></li>
+                        <li><a href="#about">About</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Important Dates</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Ramadan</a></li>
+                        <li><a href="#">Eid al-Fitr</a></li>
+                        <li><a href="#">Eid al-Adha</a></li>
+                        <li><a href="#">Islamic New Year</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Contact Info</h3>
+                    <div class="contact-info">
+                        <div class="contact-item">
+                            <i class="fas fa-user-circle"></i>
+                            <span>Developed by <strong>JamHamza</strong></span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-code"></i>
+                            <span>Version 2.0</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <div class="footer-bottom-content">
+                    <p>&copy; <span id="current-year">2023</span> Islamic Calendar. All rights reserved.</p>
+                    <p class="credit">Developed with <i class="fas fa-heart"></i> by <strong>JamHamza</strong></p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="script.js"></script>
+    <script>
+        // User website specific initialization
+        document.addEventListener('DOMContentLoaded', function() {
+            // Set current year in footer
+            document.getElementById('current-year').textContent = new Date().getFullYear();
+            
+            // Initialize the calendar
+            initializeCalendar();
+            
+            // Load Islamic months
+            loadIslamicMonths();
+            
+            // Initialize mobile menu
+            initializeMobileMenu();
+            
+            // Update date every minute
+            setInterval(updateDisplayDates, 60000);
+        });
+    </script>
+</body>
+</html>

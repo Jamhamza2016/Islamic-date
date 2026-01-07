@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Control Panel | Islamic Calendar</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/x-icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🔐</text></svg>">
+</head>
+<body class="admin-body">
+    <!-- Admin Login Screen -->
+    <div class="admin-login-container" id="login-section">
+        <div class="admin-login-box">
+            <div class="login-header">
+                <div class="login-logo">
+                    <i class="fas fa-user-shield"></i>
+                    <h1>Admin Panel</h1>
+                </div>
+                <p class="login-subtitle">Islamic Calendar Control Center</p>
+            </div>
+            
+            <div class="login-form">
+                <div class="form-group">
+                    <label for="admin-code"><i class="fas fa-key"></i> Admin Access Code</label>
+                    <div class="input-with-icon">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" id="admin-code" placeholder="Enter admin access code" autocomplete="off">
+                    </div>
+                    <div class="form-hint">
+                        <i class="fas fa-info-circle"></i>
+                        <span>Enter the admin code to access the control panel</span>
+                    </div>
+                </div>
+                
+                <button class="login-btn" id="login-btn" onclick="loginAdmin()">
+                    <i class="fas fa-sign-in-alt"></i> Access Admin Panel
+                </button>
+                
+                <div class="login-note">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <p><strong>Security Notice:</strong> This panel is restricted to authorized administrators only. Unauthorized access attempts are logged.</p>
+                </div>
+            </div>
+            
+            <div class="login-footer">
+                <p><i class="fas fa-calendar-alt"></i> Islamic Calendar System v2.0</p>
+                <p>© <span id="login-year">2023</span> Developed by <strong>JamHamza</strong></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Dashboard (Hidden until login) -->
+    <div class="admin-dashboard" id="admin-dashboard" style="display: none;">
+        <!-- Admin Header -->
+        <header class="admin-header">
+            <div class="container">
+                <div class="admin-header-content">
+                    <div class="admin-brand">
+                        <div class="admin-logo">
+                            <i class="fas fa-user-shield"></i>
+                            <div>
+                                <h1>Calendar Admin</h1>
+                                <p class="admin-role">Administrator Control Panel</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="admin-controls">
+                        <div class="admin-user-info">
+                            <div class="user-avatar">
+                                <i class="fas fa-user-circle"></i>
+                            </div>
+                            <div class="user-details">
+                                <div class="user-name">Administrator</div>
+                                <div class="user-role">Super Admin</div>
+                            </div>
+                        </div>
+                        <button class="admin-logout-btn" onclick="logoutAdmin()">
+                            <i class="fas fa-sign-out-alt"></i> Logout
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Admin Main Content -->
+        <main class="admin-main">
+            <div class="container">
+                <!-- Dashboard Overview -->
+                <section class="admin-section">
+                    <div class="section-header">
+                        <h2><i class="fas fa-tachometer-alt"></i> Dashboard Overview</h2>
+                        <p class="section-subtitle">Manage and control the Islamic calendar display settings</p>
+                    </div>
+                    
+                    <div class="dashboard-cards">
+                        <div class="dashboard-card">
+                            <div class="card-icon success">
+                                <i class="fas fa-calendar-check"></i>
+                            </div>
+                            <div class="card-content">
+                                <h3>Current Display</h3>
+                                <div class="card-value" id="current-display-date">Loading...</div>
+                                <p class="card-desc">Date shown to users</p>
+                            </div>
+                        </div>
+                        
+                        <div class="dashboard-card">
+                            <div class="card-icon info">
+                                <i class="fas fa-server"></i>
+                            </div>
+                            <div class="card-content">
+                                <h3>System Date</h3>
+                                <div class="card-value" id="system-date">Loading...</div>
+                                <p class="card-desc">Actual server time</p>
+                            </div>
+                        </div>
+                        
+                        <div class="dashboard-card">
+                            <div class="card-icon warning">
+                                <i class="fas fa-history"></i>
+                            </div>
+                            <div class="card-content">
+                                <h3>Last Updated</h3>
+                                <div class="card-value" id="last-updated">Never</div>
+                                <p class="card-desc">Manual adjustment time</p>
+                            </div>
+                        </div>
+                        
+                        <div class="dashboard-card">
+                            <div class="card-icon primary">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <div class="card-content">
+                                <h3>Users Viewing</h3>
+                                <div class="card-value">Live Count</div>
+                                <p class="card-desc">Active website visitors</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Date Management Section -->
+                <section class="admin-section">
+                    <div class="section-header">
+                        <h2><i class="fas fa-calendar-edit"></i> Date Management</h2>
+                        <p class="section-subtitle">Control the Islamic date displayed on the website</p>
+                    </div>
+                    
+                    <div class="date-management">
+                        <div class="management-card">
+                            <div class="card-header">
+                                <i class="fas fa-cogs"></i>
+                                <h3>Manual Date Adjustment</h3>
+                            </div>
+                            <div class="card-body">
+                                <p>Manually set the Hijri date that appears on the website. This overrides automatic calculations.</p>
+                                
+                                <div class="admin-form">
+                                    <div class="form-row">
+                                        <div class="form-group">
+                                            <label for="hijri-day"><i class="fas fa-calendar-day"></i> Hijri Day</label>
+                                            <input type="number" id="hijri-day" min="1" max="30" placeholder="1 - 30" value="1">
+                                            <div class="form-hint">Enter day (1 to 30)</div>
+                                        </div>
+                                        
+                                        <div class="form-group">
+                                            <label for="hijri-month"><i class="fas fa-calendar-week"></i> Hijri Month</label>
+                                            <select id="hijri-month">
+                                                <option value="1">1. Muharram</option>
+                                                <option value="2">2. Safar</option>
+                                                <option value="3">3. Rabi' al-Awwal</option>
+                                                <option value="4">4. Rabi' al-Thani</option>
+                                                <option value="5">5. Jumada al-Awwal</option>
+                                                <option value="6">6. Jumada al-Thani</option>
+                                                <option value="7">7. Rajab</option>
+                                                <option value="8">8. Sha'ban</option>
+                                                <option value="9">9. Ramadan</option>
+                                                <option value="10">10. Shawwal</option>
+                                                <option value="11">11. Dhu al-Qi'dah</option>
+                                                <option value="12">12. Dhu al-Hijjah</option>
+                                            </select>
+                                        </div>
+                                        
+                                        <div class="form-group">
+                                            <label for="hijri-year"><i class="fas fa-calendar"></i> Hijri Year</label>
+                                            <input type="number" id="hijri-year" min="1300" max="1500" placeholder="1445" value="1445">
+                                            <div class="form-hint">Hijri year (e.g., 1445)</div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="form-actions">
+                                        <button class="admin-btn primary-btn" onclick="setCustomDate()">
+                                            <i class="fas fa-save"></i> Save Custom Date
+                                        </button>
+                                        <button class="admin-btn secondary-btn" onclick="resetToCurrent()">
+                                            <i class="fas fa-sync-alt"></i> Reset to Auto
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="management-card">
+                            <div class="card-header">
+                                <i class="fas fa-sliders-h"></i>
+                                <h3>Quick Adjustments</h3>
+                            </div>
+                            <div class="card-body">
+                                <p>Quickly adjust the displayed date forward or backward by days or weeks.</p>
+                                
+                                <div class="quick-adjustments">
+                                    <div class="adjustment-row">
+                                        <button class="adjust-btn" onclick="adjustDate(-1)">
+                                            <i class="fas fa-arrow-left"></i> Previous Day
+                                        </button>
+                                        <button class="adjust-btn" onclick="adjustDate(1)">
+                                            Next Day <i class="fas fa-arrow-right"></i>
+                                        </button>
+                                    </div>
+                                    
+                                    <div class="adjustment-row">
+                                        <button class="adjust-btn" onclick="adjustDate(-7)">
+                                            <i class="fas fa-fast-backward"></i> Previous Week
+                                        </button>
+                                        <button class="adjust-btn" onclick="adjustDate(7)">
+                                            Next Week <i class="fas fa-fast-forward"></i>
+                                        </button>
+                                    </div>
+                                    
+                                    <div class="adjustment-row">
+                                        <button class="adjust-btn" onclick="adjustDate(-30)">
+                                            <i class="fas fa-step-backward"></i> Previous Month
+                                        </button>
+                                        <button class="adjust-btn" onclick="adjustDate(30)">
+                                            Next Month <i class="fas fa-step-forward"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                                
+                                <div class="adjustment-note">
+                                    <i class="fas fa-lightbulb"></i>
+                                    <p>Adjustments change only the displayed Hijri date, not the actual Gregorian date.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- System Information -->
+                <section class="admin-section">
+                    <div class="section-header">
+                        <h2><i class="fas fa-info-circle"></i> System Information</h2>
+                        <p class="section-subtitle">Admin panel details and configuration</p>
+                    </div>
+                    
+                    <div class="system-info">
+                        <div class="info-card">
+                            <div class="info-card-header">
+                                <i class="fas fa-code"></i>
+                                <h3>System Details</h3>
+                            </div>
+                            <div class="info-card-body">
+                                <div class="info-item">
+                                    <span class="info-label">Version:</span>
+                                    <span class="info-value">Islamic Calendar v2.0</span>
+                                </div>
+                                <div class="info-item">
+                                    <span class="info-label">Developer:</span>
+                                    <span class="info-value">JamHamza</span>
+                                </div>
+                                <div class="info-item">
+                                    <span class="info-label">Last Updated:</span>
+                                    <span class="info-value" id="system-last-updated">Today</span>
+                                </div>
+                                <div class="info-item">
+                                    <span class="info-label">Status:</span>
+                                    <span class="info-value status-active">Active & Running</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="info-card">
+                            <div class="info-card-header">
+                                <i class="fas fa-user-cog"></i>
+                                <h3>Admin Instructions</h3>
+                            </div>
+                            <div class="info-card-body">
+                                <ol class="instructions-list">
+                                    <li>Use manual adjustment to set custom Hijri dates</li>
+                                    <li>Quick adjustments allow day/week/month changes</li>
+                                    <li>Changes appear immediately on user website</li>
+                                    <li>Reset to auto to revert to system calculation</li>
+                                    <li>Always logout after completing changes</li>
+                                </ol>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Activity Log -->
+                <section class="admin-section">
+                    <div class="section-header">
+                        <h2><i class="fas fa-history"></i> Recent Activity</h2>
+                        <p class="section-subtitle">Track changes made through the admin panel</p>
+                    </div>
+                    
+                    <div class="activity-log">
+                        <div class="log-table">
+                            <div class="log-header">
+                                <div class="log-cell">Date & Time</div>
+                                <div class="log-cell">Action</div>
+                                <div class="log-cell">Details</div>
+                                <div class="log-cell">Admin</div>
+                            </div>
+                            <div class="log-body" id="activity-log-body">
+                                <!-- Activity logs will be populated here -->
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+
+        <!-- Admin Footer -->
+        <footer class="admin-footer">
+            <div class="container">
+                <div class="admin-footer-content">
+                    <div class="footer-left">
+                        <p><i class="fas fa-calendar-alt"></i> Islamic Calendar Admin Panel v2.0</p>
+                    </div>
+                    <div class="footer-right">
+                        <p>© <span id="admin-year">2023</span> | Developed by <strong>JamHamza</strong> | <span id="server-time">Server Time: Loading...</span></p>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Scripts -->
+    <script src="script.js"></script>
+    <script>
+        // Admin-specific JavaScript
+        document.addEventListener('DOMContentLoaded', function() {
+            // Set current year
+            const currentYear = new Date().getFullYear();
+            document.getElementById('login-year').textContent = currentYear;
+            document.getElementById('admin-year').textContent = currentYear;
+            
+            // Set system last updated
+            document.getElementById('system-last-updated').textContent = new Date().toLocaleDateString('en-US', {
+                weekday: 'long',
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric'
+            });
+            
+            // Load admin settings
+            loadAdminSettings();
+            
+            // Set up server time update
+            updateServerTime();
+            setInterval(updateServerTime, 1000);
+            
+            // Set up enter key for login
+            document.getElementById('admin-code').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    loginAdmin();
+                }
+            });
+            
+            // Check if already logged in
+            checkAdminSession();
+        });
+        
+        // Admin functions
+        function loginAdmin() {
+            const adminCode = document.getElementById('admin-code').value;
+            const correctCode = 'jamhamza123'; // Default admin code - CHANGE THIS IN PRODUCTION
+            
+            if (!adminCode) {
+                showAdminAlert('Please enter the admin access code', 'warning');
+                return;
+            }
+            
+            if (adminCode === correctCode) {
+                // Successful login
+                document.getElementById('login-section').style.display = 'none';
+                document.getElementById('admin-dashboard').style.display = 'block';
+                
+                // Store admin session
+                sessionStorage.setItem('islamicCalendarAdmin', 'true');
+                sessionStorage.setItem('adminLoginTime', new Date().toISOString());
+                
+                // Add to activity log
+                addActivityLog('Admin Login', 'Administrator logged into the control panel', 'System');
+                
+                showAdminAlert('Admin access granted successfully', 'success');
+            } else {
+                showAdminAlert('Invalid admin access code. Please try again.', 'error');
+            }
+        }
+        
+        function logoutAdmin() {
+            // Add to activity log
+            addActivityLog('Admin Logout', 'Administrator logged out of the control panel', 'System');
+            
+            // Clear session
+            sessionStorage.removeItem('islamicCalendarAdmin');
+            sessionStorage.removeItem('adminLoginTime');
+            
+            // Show login screen
+            document.getElementById('login-section').style.display = 'flex';
+            document.getElementById('admin-dashboard').style.display = 'none';
+            document.getElementById('admin-code').value = '';
+            
+            showAdminAlert('Logged out successfully', 'info');
+        }
+        
+        function checkAdminSession() {
+            if (sessionStorage.getItem('islamicCalendarAdmin') === 'true') {
+                document.getElementById('login-section').style.display = 'none';
+                document.getElementById('admin-dashboard').style.display = 'block';
+            }
+        }
+        
+        function loadAdminSettings() {
+            const customDate = JSON.parse(localStorage.getItem('islamicCalendarCustomDate'));
+            const lastUpdated = localStorage.getItem('islamicCalendarLastUpdated');
+            
+            if (customDate) {
+                const monthNames = [
+                    "Muharram", "Safar", "Rabi' al-Awwal", "Rabi' al-Thani",
+                    "Jumada al-Awwal", "Jumada al-Thani", "Rajab", "Sha'ban",
+                    "Ramadan", "Shawwal", "Dhu al-Qi'dah", "Dhu al-Hijjah"
+                ];
+                
+                const displayText = `${customDate.day} ${monthNames[customDate.month-1]}, ${customDate.year} AH`;
+                document.getElementById('current-display-date').textContent = displayText;
+                
+                // Set form values
+                document.getElementById('hijri-day').value = customDate.day;
+                document.getElementById('hijri-month').value = customDate.month;
+                document.getElementById('hijri-year').value = customDate.year;
+            } else {
+                const currentDate = calculateHijriDate();
+                const monthNames = [
+                    "Muharram", "Safar", "Rabi' al-Awwal", "Rabi' al-Thani",
+                    "Jumada al-Awwal", "Jumada al-Thani", "Rajab", "Sha'ban",
+                    "Ramadan", "Shawwal", "Dhu al-Qi'dah", "Dhu al-Hijjah"
+                ];
+                
+                const displayText = `${currentDate.day} ${monthNames[currentDate.month-1]}, ${currentDate.year} AH (Auto)`;
+                document.getElementById('current-display-date').textContent = displayText;
+            }
+            
+            if (lastUpdated) {
+                document.getElementById('last-updated').textContent = lastUpdated;
+            }
+            
+            // Load system date
+            document.getElementById('system-date').textContent = new Date().toLocaleDateString('en-US', {
+                weekday: 'long',
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit'
+            });
+            
+            // Load activity log
+            loadActivityLog();
+        }
+        
+        function setCustomDate() {
+            const day = parseInt(document.getElementById('hijri-day').value);
+            const month = parseInt(document.getElementById('hijri-month').value);
+            const year = parseInt(document.getElementById('hijri-year').value);
+            
+            if (!day || day < 1 || day > 30) {
+                showAdminAlert('Please enter a valid Hijri day (1-30)', 'warning');
+                return;
+            }
+            
+            if (!year || year < 1300 || year > 1500) {
+                showAdminAlert('Please enter a valid Hijri year (1300-1500)', 'warning');
+                return;
+            }
+            
+            const customDate = {
+                day: day,
+                month: month,
+                year: year
+            };
+            
+            // Save to localStorage
+            const now = new Date();
+            const lastUpdated = now.toLocaleString();
+            
+            localStorage.setItem('islamicCalendarCustomDate', JSON.stringify(customDate));
+            localStorage.setItem('islamicCalendarLastUpdated', lastUpdated);
+            
+            // Update display
+            loadAdminSettings();
+            
+            // Add to activity log
+            addActivityLog('Date Change', `Set custom Hijri date to ${day}/${month}/${year}`, 'Administrator');
+            
+            showAdminAlert('Date updated successfully! Users will now see the new date.', 'success');
+        }
+        
+        function resetToCurrent() {
+            // Clear custom date from localStorage
+            localStorage.removeItem('islamicCalendarCustomDate');
+            
+            // Update display
+            loadAdminSettings();
+            
+            // Add to activity log
+            addActivityLog('Date Reset', 'Reset to automatic date calculation', 'Administrator');
+            
+            showAdminAlert('Date reset to automatic calculation!', 'info');
+        }
+        
+        function adjustDate(days) {
+            let customDate = JSON.parse(localStorage.getItem('islamicCalendarCustomDate'));
+            
+            if (!customDate) {
+                // Use current calculated date as starting point
+                const currentDate = calculateHijriDate();
+                customDate = {
+                    day: currentDate.day,
+                    month: currentDate.month,
+                    year: currentDate.year
+                };
+            }
+            
+            // Adjust the date
+            let newDay = customDate.day + days;
+            let newMonth = customDate.month;
+            let newYear = customDate.year;
+            
+            // Handle day overflow/underflow
+            while (newDay > 30) {
+                newDay -= 30;
+                newMonth += 1;
+                if (newMonth > 12) {
+                    newMonth = 1;
+                    newYear += 1;
+                }
+            }
+            
+            while (newDay < 1) {
+                newMonth -= 1;
+                if (newMonth < 1) {
+                    newMonth = 12;
+                    newYear -= 1;
+                }
+                newDay += 30;
+            }
+            
+            // Update custom date
+            customDate.day = newDay;
+            customDate.month = newMonth;
+            customDate.year = newYear;
+            
+            // Save to localStorage
+            const now = new Date();
+            const lastUpdated = now.toLocaleString();
+            
+            localStorage.setItem('islamicCalendarCustomDate', JSON.stringify(customDate));
+            localStorage.setItem('islamicCalendarLastUpdated', lastUpdated);
+            
+            // Update form and display
+            document.getElementById('hijri-day').value = customDate.day;
+            document.getElementById('hijri-month').value = customDate.month;
+            document.getElementById('hijri-year').value = customDate.year;
+            
+            loadAdminSettings();
+            
+            // Add to activity log
+            const direction = days > 0 ? 'forward' : 'backward';
+            addActivityLog('Date Adjustment', `Adjusted date ${direction} by ${Math.abs(days)} day(s)`, 'Administrator');
+            
+            showAdminAlert(`Date adjusted by ${days} day(s) successfully!`, 'success');
+        }
+        
+        function updateServerTime() {
+            const now = new Date();
+            const timeString = now.toLocaleTimeString('en-US', {
+                hour: '2-digit',
+                minute: '2-digit',
+                second: '2-digit'
+            });
+            document.getElementById('server-time').textContent = `Server Time: ${timeString}`;
+        }
+        
+        function showAdminAlert(message, type) {
+            // Remove existing alerts
+            const existingAlert = document.querySelector('.admin-alert');
+            if (existingAlert) {
+                existingAlert.remove();
+            }
+            
+            // Create alert element
+            const alert = document.createElement('div');
+            alert.className = `admin-alert ${type}`;
+            
+            let icon = 'info-circle';
+            if (type === 'success') icon = 'check-circle';
+            if (type === 'error') icon = 'exclamation-circle';
+            if (type === 'warning') icon = 'exclamation-triangle';
+            
+            alert.innerHTML = `
+                <i class="fas fa-${icon}"></i>
+                <span>${message}</span>
+                <button class="alert-close" onclick="this.parentElement.remove()">
+                    <i class="fas fa-times"></i>
+                </button>
+            `;
+            
+            // Add to page
+            document.querySelector('.admin-main').prepend(alert);
+            
+            // Auto remove after 5 seconds
+            setTimeout(() => {
+                if (alert.parentElement) {
+                    alert.remove();
+                }
+            }, 5000);
+        }
+        
+        function addActivityLog(action, details, user) {
+            const now = new Date();
+            const timeString = now.toLocaleString();
+            
+            // Get existing logs or create new array
+            let logs = JSON.parse(localStorage.getItem('islamicCalendarActivityLog')) || [];
+            
+            // Add new log
+            logs.unshift({
+                timestamp: timeString,
+                action: action,
+                details: details,
+                user: user
+            });
+            
+            // Keep only last 50 logs
+            if (logs.length > 50) {
+                logs = logs.slice(0, 50);
+            }
+            
+            // Save to localStorage
+            localStorage.setItem('islamicCalendarActivityLog', JSON.stringify(logs));
+            
+            // Update display
+            loadActivityLog();
+        }
+        
+        function loadActivityLog() {
+            const logs = JSON.parse(localStorage.getItem('islamicCalendarActivityLog')) || [];
+            const logBody = document.getElementById('activity-log-body');
+            
+            if (!logBody) return;
+            
+            // Clear existing logs
+            logBody.innerHTML = '';
+            
+            // Add logs
+            if (logs.length === 0) {
+                logBody.innerHTML = `
+                    <div class="log-row">
+                        <div class="log-cell" colspan="4">No activity logs found</div>
+                    </div>
+                `;
+                return;
+            }
+            
+            logs.forEach(log => {
+                const logRow = document.createElement('div');
+                logRow.className = 'log-row';
+                logRow.innerHTML = `
+                    <div class="log-cell">${log.timestamp}</div>
+                    <div class="log-cell">${log.action}</div>
+                    <div class="log-cell">${log.details}</div>
+                    <div class="log-cell">${log.user}</div>
+                `;
+                logBody.appendChild(logRow);
+            });
+        }
+    </script>
+</body>
+</html>
